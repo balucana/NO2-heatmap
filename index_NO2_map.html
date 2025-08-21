@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mappa NO₂ – Campagne C1, C2, C3 (OpenStreetMap)</title>
+  <meta name="description" content="Heatmap NO₂ con punti e livelli selezionabili per campagne C1, C2, C3 su sfondo OpenStreetMap.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+    }
+    header {
+      padding: 18px 20px; backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.6); border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; display:flex; align-items:center; gap:16px; }
+    h1 { font-size: clamp(18px, 2.2vw, 24px); margin: 0; letter-spacing: 0.2px; }
+    p.sub { margin: 4px 0 0 0; color: var(--muted); font-size: 14px; }
+    .actions { margin-left: auto; display:flex; gap: 10px; }
+    .btn {
+      color: var(--text); border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 8px 12px; border-radius: 10px; text-decoration: none; font-size: 14px;
+      background: rgba(17,24,39,0.6);
+    }
+    .btn:hover { border-color: var(--accent); color: white; }
+    main { padding: 18px; }
+    .card {
+      background: linear-gradient(180deg, rgba(17,24,39,0.7), rgba(2,6,23,0.7));
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 6px 28px rgba(0,0,0,0.25);
+      overflow: hidden;
+    }
+    .map-wrap { position: relative; width: 100%; height: calc(100vh - 140px); }
+    .map-wrap iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    }
+    footer { color: var(--muted); font-size: 12px; padding: 14px 20px 28px; text-align:center; }
+    .note { margin: 10px 0 0; }
+    @media (max-width: 640px) {
+      .actions { display:none; }
+      .map-wrap { height: calc(100vh - 160px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div>
+        <h1>Heatmap NO₂ – Campagne C1, C2, C3</h1>
+        <p class="sub">Mappa interattiva OpenStreetMap con livelli (Heatmap + Punti) selezionabili.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="NO2_heatmap_OSM_C1C2C3_embed.html" target="_blank" rel="noopener">Apri mappa in nuova scheda</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="map-wrap">
+        <iframe
+          src="NO2_heatmap_OSM_C1C2C3_embed.html"
+          title="Heatmap NO₂ – C1/C2/C3 (OpenStreetMap)"
+          loading="lazy"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+    <p class="note">Suggerimento: usa il controllo in alto a destra della mappa per attivare/disattivare i layer (Heatmap, Punti e, se presenti, Isolinee per ciascuna campagna).</p>
+  </main>
+
+  <footer>
+    Dati: NO₂ (campagne C1, C2, C3). Sfondo cartografico © OpenStreetMap contributors – licenza ODbL.
+  </footer>
+</body>
+</html>
